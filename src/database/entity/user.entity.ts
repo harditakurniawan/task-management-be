@@ -1,7 +1,8 @@
-import { Column, Entity, JoinTable, ManyToMany } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, OneToMany } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { Base } from './base.entity';
 import { Role } from './role.entity';
+import { Task } from './task.entity';
 
 @Entity()
 export class User extends Base {
@@ -24,4 +25,7 @@ export class User extends Base {
   @ManyToMany(() => Role, (role) => role.users)
   @JoinTable({ name: 'user_role' })
   roles: Role[];
+
+  @OneToMany(() => Task, (task) => task.user)
+  tasks: Task[];
 }

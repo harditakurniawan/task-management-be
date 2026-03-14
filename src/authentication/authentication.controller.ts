@@ -37,10 +37,7 @@ export class AuthenticationController {
 
     const newUser = await this.registrationService.registration(registrationDto);
 
-    return {
-      message : 'user created',
-      user    : newUser,
-    }
+    return { message: 'user created' };
   }
 
 
@@ -74,6 +71,6 @@ export class AuthenticationController {
   async signOut(@Auth() auth: IAuth): Promise<IMessage> {
     await this.authenticationService.signOut(auth);
 
-    return { message: 'sign out success' }
+    return { message: 'sign out success' };
   }
 }

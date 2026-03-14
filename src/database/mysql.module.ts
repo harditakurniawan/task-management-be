@@ -7,6 +7,8 @@ import { User } from './entity/user.entity';
 import { IDataService } from '@core-abstraction/data-service.abstract';
 import { Role } from './entity/role.entity';
 import { Permission } from './entity/permission.entity';
+import { TaskStatus } from './entity/task-status.entity';
+import { Task } from './entity/task.entity';
 
 @Module({
   imports: [
@@ -17,6 +19,8 @@ import { Permission } from './entity/permission.entity';
       AccessToken,
       Permission,
       Role,
+      TaskStatus,
+      Task,
       User,
     ]),
 

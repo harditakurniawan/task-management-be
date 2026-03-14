@@ -7,7 +7,7 @@ export class AccessToken extends Base {
   @Column({ type: 'text' })
   token: string;
 
-  @OneToOne(() => User)
+  @OneToOne(() => User, { onDelete: 'CASCADE' })
   @JoinColumn()
   user: User;
 }

@@ -13,11 +13,15 @@ constructor(
 async create() {
     try {
         const [roles, permissions] = await Promise.all([
-            this.repositoryService.roles.getAll(),
+            this.repositoryService.roles.getAll({ relations: ['permissions'] }),
             this.repositoryService.permissions.getAll(),
         ]);
 
         for (const role of roles) {
+            if (role.permissions && role.permissions.length > 0) {
+                continue;
+            }
+
             role.permissions = permissions;
 
             await this.repositoryService.roles.save(role);
